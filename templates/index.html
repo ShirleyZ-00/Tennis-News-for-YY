@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网球资讯 for YY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="court-bg"></div>
+
+  <main class="page">
+    <header class="hero">
+      <div class="tennis-ball ball-left" aria-hidden="true"></div>
+      <div class="tennis-ball ball-right" aria-hidden="true"></div>
+      <h1>网球资讯 for YY</h1>
+      <p class="hero-sub">ATP 男子 · WTA 女子 最新排名</p>
+    </header>
+
+    <section class="chat-panel">
+      <div class="chat-header">
+        <h2>🎾 网球问答助手</h2>
+      </div>
+
+      <div id="chatMessages" class="chat-messages">
+        <div class="chat-bubble assistant">
+          你好 YY！我是你的网球小助手，有什么想了解的网球问题都可以问我，比如最近的网球比赛、球员状态、排名资讯等。
+        </div>
+      </div>
+
+      <div class="chat-input-row">
+        <textarea
+          id="chatInput"
+          rows="3"
+          placeholder="例如：辛纳最近状态怎么样？今年法网谁最有希望？"
+        ></textarea>
+        <button class="chat-send-btn" id="chatSendBtn">提问</button>
+      </div>
+
+      <p id="chatError" class="chat-error hidden"></p>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-type="men" role="tab" aria-selected="true">男子 ATP</button>
+          <button class="tab" data-type="women" role="tab" aria-selected="false">女子 WTA</button>
+        </div>
+        <button class="refresh-btn" id="refreshBtn">刷新排名</button>
+      </div>
+
+      <div class="status-bar">
+        <span id="statusLabel">正在加载排名...</span>
+        <span id="updateDate"></span>
+      </div>
+
+      <div id="loading" class="loading">
+        <div class="loading-ball"></div>
+        <p>正在抓取最新排名...</p>
+      </div>
+
+      <div id="errorBox" class="error-box hidden"></div>
+
+      <div id="rankList" class="rank-list hidden"></div>
+    </section>
+
+    <footer class="footer">
+      <p>数据来源 Tennis Explorer · 仅供 YY 查看 🎾</p>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
